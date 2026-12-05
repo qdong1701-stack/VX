@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "name": "Koenigsegg Jesko",
+    "brand": "Koenigsegg",
+    "country": "Sweden",
+    "type": "Hypercar",
+    "year": 2019,
+    "image": "../assets/img/koenigsegg jesko.jpg",
+    "description": "Mid-engine hypercar named after Jesko von Koenigsegg, father of the founder. Limited to 125 units.",
+    "engine": "5.0L Twin-Turbo V8",
+    "powerHP": 1280,
+    "torqueNm": 1500,
+    "transmission": "9-speed Light Speed Transmission",
+    "drivetrain": "Rear-Wheel Drive",
+    "topSpeedKmh": 420,
+    "seats": 2
+  },
+  {
+    "id": 2,
+    "name": "Lamborghini Aventador",
+    "brand": "Lamborghini",
+    "country": "Italy",
+    "type": "Supercar",
+    "year": 2011,
+    "image": "../assets/img/aventador gemini.png",
+    "description": "Flagship V12 supercar produced from 2011 to 2022, named after a famous Spanish fighting bull. Final edition: Ultimae.",
+    "engine": "6.5L Naturally Aspirated V12",
+    "powerHP": 769,
+    "torqueNm": 720,
+    "transmission": "7-speed ISR automated manual",
+    "drivetrain": "All-Wheel Drive",
+    "topSpeedKmh": 350,
+    "seats": 2
+  },
+  {
+    "id": 3,
+    "name": "Porsche 911",
+    "brand": "Porsche",
+    "country": "Germany",
+    "type": "Sports car",
+    "year": 1963,
+    "image": "../assets/img/911 por.png",
+    "description": "Rear-engine sports car in continuous production since 1963, built in Stuttgart-Zuffenhausen. Specs shown for the Carrera S.",
+    "engine": "3.0L Twin-Turbo Flat-Six",
+    "powerHP": 443,
+    "torqueNm": 530,
+    "transmission": "8-speed PDK dual-clutch",
+    "drivetrain": "Rear-Wheel Drive",
+    "topSpeedKmh": 308,
+    "seats": 4
+  }
+]
