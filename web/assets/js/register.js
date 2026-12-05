@@ -1,41 +1,30 @@
-// ===== TRANG ĐĂNG KÝ =====
-// Cách hoạt động: kiểm tra dữ liệu, kiểm tra trùng email/username,
-// thêm user mới vào danh sách "users" trong localStorage, rồi tự đăng nhập.
+// ===== TRANG ĐĂNG KÝ (dùng json-server) =====
+// Các bước: lấy dữ liệu -> kiểm tra -> lấy danh sách user từ json-server
+// -> kiểm tra trùng -> gửi user mới lên json-server (POST) -> chuyển sang trang Login
 
-const USERS_KEY = "users"; // danh sách tài khoản đã đăng ký
-const SESSION_KEY = "currentUser"; // người đang đăng nhập
-const HOME_PAGE = "main.html";
+const API_URL = "http://localhost:3000/usersname"; // địa chỉ json-server
 
 const registerForm = document.getElementById("registerForm");
 const messageBox = document.getElementById("message");
 
-// Lấy danh sách user (nếu chưa có hoặc dữ liệu hỏng thì trả về mảng rỗng)
-function getUsers() {
-  try {
-    const data = JSON.parse(localStorage.getItem(USERS_KEY));
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
-}
-
-// Hiện thông báo (type là "error" hoặc "success", màu nằm trong register.css)
+// Hàm hiện thông báo (type là "error" hoặc "success")
 function showMessage(text, type) {
   messageBox.textContent = text;
   messageBox.className = "message " + type;
 }
 
 registerForm.addEventListener("submit", function (e) {
-  e.preventDefault(); // chặn trình duyệt tự gửi form
+  e.preventDefault(); // không cho trang tải lại
 
+  // Bước 1: lấy dữ liệu từ form
   const firstName = document.getElementById("firstName").value.trim();
   const lastName = document.getElementById("lastName").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
   const username = document.getElementById("UserName").value.trim();
   const password = document.getElementById("password").value;
 
-  // 1. Kiểm tra dữ liệu nhập
-  if (!firstName || !lastName || !username) {
+  // Bước 2: kiểm tra dữ liệu nhập
+  if (firstName === "" || lastName === "" || username === "") {
     showMessage("Vui lòng nhập đầy đủ thông tin", "error");
     return;
   }
@@ -48,47 +37,58 @@ registerForm.addEventListener("submit", function (e) {
     return;
   }
 
-  // 2. Kiểm tra trùng email / username
-  const users = getUsers();
-  const emailExists = users.some(function (u) {
-    return u.email === email;
-  });
-  const usernameExists = users.some(function (u) {
-    return u.username.toLowerCase() === username.toLowerCase();
-  });
-  if (emailExists) {
-    showMessage("Email này đã được đăng ký", "error");
-    return;
-  }
-  if (usernameExists) {
-    showMessage("Username này đã tồn tại", "error");
-    return;
-  }
+  // Bước 3: lấy danh sách user hiện có từ json-server
+  fetch(API_URL)
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (users) {
+      // Bước 4: kiểm tra trùng email / username
+      const emailExists = users.some(function (u) {
+        return u.email === email;
+      });
+      const usernameExists = users.some(function (u) {
+        return u.username.toLowerCase() === username.toLowerCase();
+      });
 
-  // 3. Lưu user mới.
-  // Lưu ý: ở dự án thật KHÔNG được lưu mật khẩu thô như vậy (phải mã hoá ở server).
-  const newUser = {
-    id: Date.now(),
-    name: firstName + " " + lastName,
-    email: email,
-    username: username,
-    password: password,
-  };
-  users.push(newUser);
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      if (emailExists) {
+        showMessage("Email này đã được đăng ký", "error");
+        return;
+      }
+      if (usernameExists) {
+        showMessage("Username này đã tồn tại", "error");
+        return;
+      }
 
-  // 4. Tự đăng nhập: phiên có cùng cấu trúc với trang Login (không có mật khẩu)
-  const session = {
-    id: newUser.id,
-    name: newUser.name,
-    username: newUser.username,
-    email: newUser.email,
-  };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      // Bước 5: gửi user mới lên json-server (không cần tự tạo id, json-server tự tạo)
+      const newUser = {
+        name: firstName + " " + lastName,
+        email: email,
+        username: username,
+        password: password, // chỉ để học; dự án thật phải mã hoá mật khẩu
+      };
 
-  showMessage("Đăng ký thành công! Đang chuyển trang...", "success");
-  registerForm.querySelector(".register-btn").disabled = true;
-  setTimeout(function () {
-    location.replace(HOME_PAGE);
-  }, 1000);
+      return fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newUser),
+      })
+        .then(function (response) {
+          return response.json(); // json-server trả về user vừa lưu (đã có id)
+        })
+        .then(function () {
+          // Bước 6: đăng ký xong -> chuyển sang trang Login để đăng nhập
+          // (không lưu currentUser ở đây, người dùng phải đăng nhập)
+          showMessage(
+            "Đăng ký thành công! Đang chuyển sang trang đăng nhập...",
+            "success",
+          );
+          setTimeout(function () {
+            location.replace("Login.html");
+          }, 1000);
+        });
+    })
+    .catch(function () {
+      showMessage("Không kết nối được json-server (cổng 3000)", "error");
+    });
 });

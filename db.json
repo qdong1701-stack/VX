@@ -1,53 +1,92 @@
-[
-  {
-    "id": 1,
-    "name": "Koenigsegg Jesko",
-    "brand": "Koenigsegg",
-    "country": "Sweden",
-    "type": "Hypercar",
-    "year": 2019,
-    "image": "../assets/img/koenigsegg jesko.jpg",
-    "description": "Mid-engine hypercar named after Jesko von Koenigsegg, father of the founder. Limited to 125 units.",
-    "engine": "5.0L Twin-Turbo V8",
-    "powerHP": 1280,
-    "torqueNm": 1500,
-    "transmission": "9-speed Light Speed Transmission",
-    "drivetrain": "Rear-Wheel Drive",
-    "topSpeedKmh": 420,
-    "seats": 2
-  },
-  {
-    "id": 2,
-    "name": "Lamborghini Aventador",
-    "brand": "Lamborghini",
-    "country": "Italy",
-    "type": "Supercar",
-    "year": 2011,
-    "image": "../assets/img/aventador gemini.png",
-    "description": "Flagship V12 supercar produced from 2011 to 2022, named after a famous Spanish fighting bull. Final edition: Ultimae.",
-    "engine": "6.5L Naturally Aspirated V12",
-    "powerHP": 769,
-    "torqueNm": 720,
-    "transmission": "7-speed ISR automated manual",
-    "drivetrain": "All-Wheel Drive",
-    "topSpeedKmh": 350,
-    "seats": 2
-  },
-  {
-    "id": 3,
-    "name": "Porsche 911",
-    "brand": "Porsche",
-    "country": "Germany",
-    "type": "Sports car",
-    "year": 1963,
-    "image": "../assets/img/911 por.png",
-    "description": "Rear-engine sports car in continuous production since 1963, built in Stuttgart-Zuffenhausen. Specs shown for the Carrera S.",
-    "engine": "3.0L Twin-Turbo Flat-Six",
-    "powerHP": 443,
-    "torqueNm": 530,
-    "transmission": "8-speed PDK dual-clutch",
-    "drivetrain": "Rear-Wheel Drive",
-    "topSpeedKmh": 308,
-    "seats": 4
-  }
-]
+{
+  "usersname": [
+    {
+      "id": "1",
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "admin"
+    },
+    {
+      "name": "Dong Duong",
+      "email": "donise100@gmail.com",
+      "username": "donise",
+      "password": "123456",
+      "id": "rie4EJTU0rM"
+    },
+    {
+      "name": "Dương Đông",
+      "email": "admin@gmail.com",
+      "username": "aimabtdc",
+      "password": "112345",
+      "id": "vH9vwKZy0BE"
+    },
+    {
+      "name": "Nguyen A",
+      "email": "blah@gmail.com",
+      "username": "Socconlun000",
+      "password": "123456789",
+      "id": "H5j7-NjszLk"
+    },
+    {
+      "name": "Dương A",
+      "email": "mma@gmail.com",
+      "username": "aibt",
+      "password": "123456",
+      "id": "wTQ5AarHWlY"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Koenigsegg Jesko",
+      "brand": "Koenigsegg",
+      "country": "Sweden",
+      "type": "Hypercar",
+      "year": 2019,
+      "image": "../assets/img/koenigsegg jesko.jpg",
+      "description": "Mid-engine hypercar named after Jesko von Koenigsegg, father of the founder. Limited to 125 units.",
+      "engine": "5.0L Twin-Turbo V8",
+      "powerHP": 1280,
+      "torqueNm": 1500,
+      "transmission": "9-speed Light Speed Transmission",
+      "drivetrain": "Rear-Wheel Drive",
+      "topSpeedKmh": 420,
+      "seats": 2
+    },
+    {
+      "id": "2",
+      "name": "Lamborghini Aventador",
+      "brand": "Lamborghini",
+      "country": "Italy",
+      "type": "Supercar",
+      "year": 2011,
+      "image": "../assets/img/aventador gemini.png",
+      "description": "Flagship V12 supercar produced from 2011 to 2022, named after a famous Spanish fighting bull. Final edition: Ultimae.",
+      "engine": "6.5L Naturally Aspirated V12",
+      "powerHP": 769,
+      "torqueNm": 720,
+      "transmission": "7-speed ISR automated manual",
+      "drivetrain": "All-Wheel Drive",
+      "topSpeedKmh": 350,
+      "seats": 2
+    },
+    {
+      "id": "3",
+      "name": "Porsche 911",
+      "brand": "Porsche",
+      "country": "Germany",
+      "type": "Sports car",
+      "year": 1963,
+      "image": "../assets/img/911 por.png",
+      "description": "Rear-engine sports car in continuous production since 1963, built in Stuttgart-Zuffenhausen. Specs shown for the Carrera S.",
+      "engine": "3.0L Twin-Turbo Flat-Six",
+      "powerHP": 443,
+      "torqueNm": 530,
+      "transmission": "8-speed PDK dual-clutch",
+      "drivetrain": "Rear-Wheel Drive",
+      "topSpeedKmh": 308,
+      "seats": 4
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

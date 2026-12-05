@@ -1,63 +1,64 @@
-// ===== TRANG ĐĂNG NHẬP =====
-// Cách hoạt động: đọc danh sách tài khoản trong localStorage ("users"),
-// tìm tài khoản khớp email + mật khẩu, nếu đúng thì lưu "currentUser" rồi chuyển trang.
+// ===== TRANG ĐĂNG NHẬP (dùng json-server) =====
+// Các bước: lấy email + mật khẩu -> hỏi json-server user có email đó
+// -> so sánh mật khẩu -> đúng thì lưu "currentUser" vào localStorage
 
-const USERS_KEY = "users"; // danh sách tài khoản đã đăng ký
-const SESSION_KEY = "currentUser"; // người đang đăng nhập
-const HOME_PAGE = "main.html";
+const API_URL = "http://localhost:3000/usersname"; // địa chỉ json-server
 
 const loginForm = document.getElementById("loginForm");
 const messageBox = document.getElementById("message");
 
-// Lấy danh sách user (nếu chưa có hoặc dữ liệu hỏng thì trả về mảng rỗng)
-function getUsers() {
-  try {
-    const data = JSON.parse(localStorage.getItem(USERS_KEY));
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
-}
-
-// Hiện thông báo (type là "error" hoặc "success", màu nằm trong login.css)
+// Hàm hiện thông báo (type là "error" hoặc "success")
 function showMessage(text, type) {
   messageBox.textContent = text;
   messageBox.className = "message " + type;
 }
 
-// Đã đăng nhập rồi thì vào thẳng trang chính.
-// Dùng replace thay vì href để nút Back không quay lại trang login (tránh bị kẹt).
-if (localStorage.getItem(SESSION_KEY)) {
-  location.replace(HOME_PAGE);
+// Đã đăng nhập rồi thì vào thẳng trang chính
+if (localStorage.getItem("currentUser")) {
+  location.replace("main.html");
 }
 
 loginForm.addEventListener("submit", function (e) {
-  e.preventDefault(); // chặn trình duyệt tự gửi form
+  e.preventDefault(); // không cho trang tải lại
 
+  // Bước 1: lấy dữ liệu từ form
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
 
-  const user = getUsers().find(function (u) {
-    return u.email === email && u.password === password;
-  });
-
-  if (!user) {
-    showMessage("Email hoặc mật khẩu không đúng", "error");
+  if (email === "" || password === "") {
+    showMessage("Vui lòng nhập email và mật khẩu", "error");
     return;
   }
 
-  // Chỉ lưu thông tin cần thiết, KHÔNG lưu mật khẩu vào phiên đăng nhập
-  const session = {
-    id: user.id,
-    name: user.name,
-    username: user.username,
-    email: user.email,
-  };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  // Bước 2: lấy user có email này từ json-server (?email=... là bộ lọc của json-server)
+  fetch(API_URL + "?email=" + encodeURIComponent(email))
+    .then(function (response) {
+      return response.json(); // trả về mảng user (rỗng nếu không có)
+    })
+    .then(function (users) {
+      const user = users[0]; // user đầu tiên tìm được (có thể là undefined)
 
-  showMessage("Đăng nhập thành công! Đang chuyển trang...", "success");
-  loginForm.querySelector(".register-btn").disabled = true;
-  setTimeout(function () {
-    location.replace(HOME_PAGE);
-  }, 800);
+      // Bước 3: không có user hoặc sai mật khẩu
+      if (!user || user.password !== password) {
+        showMessage("Email hoặc mật khẩu không đúng", "error");
+        return;
+      }
+
+      // Bước 4: đúng -> lưu phiên (KHÔNG lưu mật khẩu)
+      const session = {
+        id: user.id,
+        name: user.name || user.username, // tài khoản admin không có name
+        username: user.username,
+        email: user.email,
+      };
+      localStorage.setItem("currentUser", JSON.stringify(session));
+
+      showMessage("Đăng nhập thành công! Đang chuyển trang...", "success");
+      setTimeout(function () {
+        location.replace("main.html");
+      }, 800);
+    })
+    .catch(function () {
+      showMessage("Không kết nối được json-server (cổng 3000)", "error");
+    });
 });
