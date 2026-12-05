@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+#main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: white;
+}
+
+/* ===== KHUNG CHIA 2 PHẦN ===== */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 nửa bằng nhau, đổi 1.2fr 1fr nếu muốn ảnh to hơn */
+  width: 100%;
+  max-width: 960px;
+  min-height: 600px;
+  background-color: black;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== PHẦN HÌNH ẢNH ===== */
+.auth-image {
+  position: relative;
+  /* nền dự phòng nếu chưa có ảnh */
+  background: radial-gradient(circle at 50% 40%, #333 0%, #0b0b0b 80%);
+}
+
+.auth-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* lớp phủ tối dần xuống dưới để chữ dễ đọc */
+.auth-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0) 55%
+  );
+}
+
+.auth-caption {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
+  z-index: 2;
+  color: white;
+}
+
+.auth-caption h3 {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.auth-caption p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #bdbdbd;
+}
+
+/* ===== PHẦN FORM ===== */
+#registerForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 44px;
+  color: white;
+  background-color: black; /* đảm bảo nền form luôn đen */
+}
+
+#registerForm h2 {
+  text-align: center;
+  margin-bottom: 36px;
+  color: rgba(236, 20, 20, 0.889);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+/* First name + Last name nằm cùng 1 hàng */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.name-row .input-group {
+  min-width: 0; /* tránh ô nhập bị tràn khỏi cột */
+}
+
+.input-group label {
+  font-size: 14px;
+}
+
+.input-group input {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+  background-color: rgba(154, 151, 151, 0.326);
+  border-radius: 5px;
+  border: solid 1px rgb(255, 255, 255);
+  color: white;
+}
+
+/* focus vào ô nhập */
+.input-group input:focus {
+  outline: solid 3px white;
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background-color: rgb(138, 26, 26);
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.register-btn:hover {
+  background-color: rgb(180, 30, 30);
+}
+
+.nav {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.nav a {
+  color: red;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* giữ màu chữ trắng khi trình duyệt tự điền (autofill) */
+.input-group input:-webkit-autofill {
+  -webkit-text-fill-color: white;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ===== THÔNG BÁO LỖI / THÀNH CÔNG (JS chỉ đổi class) ===== */
+.message {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.message:empty {
+  display: none; /* chưa có nội dung thì ẩn */
+}
+
+.message.error {
+  color: #e31e24;
+}
+
+.message.success {
+  color: #3ecf8e;
+}
+
+/* ===== RESPONSIVE: màn hình nhỏ chỉ hiện form ===== */
+@media (max-width: 768px) {
+  .auth {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auth-image {
+    display: none;
+  }
+
+  #registerForm {
+    padding: 40px 30px;
+  }
+}
+
+/* Màn hình rất nhỏ: First name và Last name xếp dọc */
+@media (max-width: 420px) {
+  .name-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,145 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== NỀN TOÀN TRANG + FORM BÊN TRÁI ===== */
+#main {
+  --bg-blur: 0px; /* độ mờ của cả ảnh nền: 0 là nét, tăng lên nếu muốn mờ toàn trang */
+
+  position: relative;
+  isolation: isolate; /* giữ lớp ảnh nền nằm sau form, không chui ra ngoài */
+  overflow: hidden; /* cắt phần rìa ảnh bị phóng ra do làm mờ */
+  display: flex;
+  align-items: center; /* căn giữa theo chiều dọc */
+  justify-content: flex-start; /* đẩy form sang trái */
+  min-height: 100vh;
+  padding: 20px clamp(24px, 8vw, 120px);
+  background-color: #000000; /* màu dự phòng khi chưa có ảnh */
+}
+
+/* Lớp ảnh nền được làm mờ riêng, form phía trên không bị ảnh hưởng */
+#main::before {
+  content: "";
+  position: absolute;
+  inset: -30px; /* phóng ra ngoài để rìa ảnh không bị viền đen khi mờ */
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(99, 97, 97, 0.75) 0%, rgba(0, 0, 0, 0) 65%),
+    url("../img/picforreg.png") center / cover no-repeat;
+  filter: blur(var(--bg-blur));
+}
+
+/* ===== FORM ===== */
+#loginForm {
+  width: 380px;
+  max-width: 100%;
+  padding: 40px 30px;
+  color: white;
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.35
+  ); /* càng thấp càng trong suốt, thấy rõ ảnh nền hơn */
+  border: 1px solid rgba(255, 255, 255, 0.463);
+  border-radius: 12px;
+  /* hiệu ứng kính mờ: làm nhòe phần ảnh nằm ngay sau form */
+  backdrop-filter: blur(40px) saturate(1.2);
+  -webkit-backdrop-filter: blur(40px) saturate(1.2); /* cho Safari */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+#loginForm h2 {
+  text-align: center;
+  margin-bottom: 36px;
+  color: rgba(236, 20, 20, 0.889);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  font-size: 14px;
+}
+
+.input-group input {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+  background-color: rgba(154, 151, 151, 0.326);
+  border-radius: 5px;
+  border: solid 1px rgb(255, 255, 255);
+  color: white;
+}
+
+.input-group input:focus {
+  outline: solid 3px white;
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background-color: rgb(138, 26, 26);
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.register-btn:hover {
+  background-color: rgb(180, 30, 30);
+}
+
+.nav {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.nav a {
+  color: red;
+  text-decoration: none;
+}
+
+/* ===== THÔNG BÁO LỖI / THÀNH CÔNG (JS chỉ đổi class) ===== */
+.message {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.message:empty {
+  display: none; /* chưa có nội dung thì ẩn */
+}
+
+.message.error {
+  color: #e31e24;
+}
+
+.message.success {
+  color: #3ecf8e;
+}
+
+/* ===== RESPONSIVE: màn hình nhỏ thì form ra giữa ===== */
+@media (max-width: 768px) {
+  #main {
+    justify-content: center;
+  }
+
+  #main::before {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+      url("../img/picforreg.png") center / cover no-repeat;
+  }
+}

@@ -1,0 +1,414 @@
+/* ===== TRANG CHI TIẾT: KOENIGSEGG JESKO ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+/* Màu chữ mặc định: main_style.css đặt nền đen nhưng không đặt màu chữ,
+   nên chữ mặc định (đen) bị chìm vào nền. */
+body {
+  color: #bdbdbd;
+}
+
+/* ===== TRANG CHI TIẾT: KOENIGSEGG JESKO ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+.jk {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: #bdbdbd;
+  line-height: 1.7;
+}
+.jk a {
+  margin-left: 0;
+  padding: 0;
+}
+.jk h1,
+.jk h2,
+.jk h3 {
+  color: #fff;
+  font-weight: 500;
+}
+.jk a:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* ----- Hero ----- */
+.jk-hero {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.jk-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jk-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #000 4%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.15)
+  );
+}
+.jk-hero-text {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 56px;
+}
+.breadcrumb {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: #8d8d8d;
+}
+.breadcrumb a {
+  color: #bdbdbd;
+  transition: color 0.3s ease;
+}
+.breadcrumb a:hover {
+  color: #e31e24;
+}
+.breadcrumb [aria-current] {
+  color: #fff;
+}
+
+.jk-hero h1 {
+  font-size: clamp(40px, 7vw, 84px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.jk-tagline {
+  margin-top: 14px;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+.jk-motto {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #d5d5d5;
+}
+
+/* ----- Intro ----- */
+.jk-intro {
+  max-width: 780px;
+  padding: 64px 0 24px;
+}
+.jk-intro p {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+.jk-intro .lead {
+  font-size: 22px;
+  line-height: 1.55;
+  color: #fff;
+}
+
+/* ----- Mục lục ----- */
+.jk-toc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  margin: 24px 0 8px;
+  background: #000;
+  border-top: 1px solid #262626;
+  border-bottom: 1px solid #262626;
+}
+.jk-toc a {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #bdbdbd;
+  border: 1px solid #262626;
+  border-radius: 999px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.jk-toc a:hover {
+  color: #fff;
+  border-color: #d4af37;
+}
+
+/* ----- Section ----- */
+.jk-section {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  padding: 72px 0;
+  border-bottom: 1px solid #262626;
+}
+.jk-section-head {
+  align-self: start;
+  position: sticky;
+  top: 90px;
+}
+.jk-num {
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+  color: #e31e24;
+}
+.jk-section-head h2 {
+  margin-top: 14px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.jk-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+.jk-section-body {
+  max-width: 780px;
+}
+.jk-section-body p {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+.jk-section-body h3 {
+  margin: 32px 0 16px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+.pull {
+  margin-top: 28px;
+  padding-left: 20px;
+  border-left: 3px solid #e31e24;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #fff;
+}
+
+/* ----- Danh sách điểm nhấn ----- */
+.checklist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.checklist li {
+  position: relative;
+  padding: 14px 18px 14px 40px;
+  background: #141414;
+  border: 1px solid #262626;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d5d5d5;
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 24px;
+  width: 10px;
+  height: 2px;
+  background: #e31e24;
+}
+
+/* ----- Số liệu lớn ----- */
+.big-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0 8px;
+}
+.big-stats.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.big-stat {
+  padding: 22px 20px;
+  background: #141414;
+  border: 1px solid #262626;
+  border-top: 2px solid #d4af37;
+}
+.big-stat strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff;
+}
+.big-stat span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #8d8d8d;
+  line-height: 1.4;
+}
+
+/* ----- Bảng thông số ----- */
+.spec-list {
+  margin-bottom: 22px;
+  border-top: 1px solid #262626;
+}
+.spec-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid #262626;
+  font-size: 15px;
+}
+.spec-list dt {
+  color: #8d8d8d;
+}
+.spec-list dd {
+  color: #fff;
+  text-align: right;
+}
+
+/* ----- Technical specifications ----- */
+.jk-specs {
+  display: block;
+}
+.jk-specs .jk-section-head {
+  position: static;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.jk-specs .jk-section-head h2 {
+  margin-top: 0;
+}
+.jk-specs .jk-num {
+  font-size: 40px;
+}
+.spec-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+}
+.spec-card {
+  padding: 24px 26px 8px;
+  background: #141414;
+  border: 1px solid #262626;
+}
+.spec-card h3 {
+  margin-bottom: 14px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+.spec-card .spec-list {
+  border-top: 0;
+}
+.spec-card .spec-list > div:last-child {
+  border-bottom: 0;
+}
+
+/* ----- Kết ----- */
+.jk-final {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 88px 0 40px;
+  text-align: center;
+}
+.jk-final h2 {
+  font-size: 32px;
+  margin-bottom: 22px;
+}
+.jk-final p {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.jk-signoff {
+  margin-top: 30px;
+  font-size: 14px !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+.jk-back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: 1px solid #262626;
+  border-radius: 2.75px;
+  color: #fff;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.jk-back:hover {
+  border-color: #e31e24;
+  background: rgba(255, 56, 56, 0.15);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1280px) {
+  .jk .container {
+    width: auto;
+    padding: 0 24px;
+  }
+}
+@media (max-width: 900px) {
+  .jk-hero {
+    min-height: 420px;
+  }
+  .jk-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 48px 0;
+  }
+  .jk-section-head {
+    position: static;
+  }
+  .big-stats,
+  .big-stats.three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .jk-toc {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+  .spec-cards {
+    grid-template-columns: 1fr;
+  }
+  .spec-list > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-list dd {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
